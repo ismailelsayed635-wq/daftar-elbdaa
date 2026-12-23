@@ -4,21 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سوبر ماركت — اللينك الجديد</title>
-<meta http-equiv="refresh" content="1; url=https://ismailelsayed635-wq.github.io/supermarket/">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1c1917;color:#fafaf9;font-family:system-ui,sans-serif;text-align:center;padding:24px}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1c1917;color:#fafaf9;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;padding:24px}
   .box{max-width:340px}
-  h1{font-size:20px;margin:0 0 8px}
-  p{color:#a8a29e;font-size:14px;line-height:1.7;margin:0 0 18px}
+  h1{font-size:20px;margin:0 0 8px;font-weight:800}
+  p{color:#a8a29e;font-size:14px;line-height:1.8;margin:0 0 18px}
   a{display:inline-block;background:#f59e0b;color:#1c1917;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:16px}
+  .small{font-size:12px;color:#78716c;margin-top:14px}
 </style>
 </head>
 <body>
   <div class="box">
     <h1>الموقع اتنقل</h1>
-    <p>تطبيق «سوبر ماركت» بقى على لينك جديد، وهنوديك عليه دلوقتي. بياناتك زي ما هي.</p>
-    <a href="https://ismailelsayed635-wq.github.io/supermarket/">افتح سوبر ماركت</a>
+    <p id="msg">تطبيق «سوبر ماركت» بقى على لينك جديد، وهنوديك عليه دلوقتي. بياناتك بتمشي معاك.</p>
+    <a id="go" href="https://supermarket-eg.pages.dev/">افتح سوبر ماركت</a>
+    <div class="small">لو الصفحة مفتتحتش لوحدها، دوس على الزرار.</div>
   </div>
-  <script>setTimeout(function(){location.replace('https://ismailelsayed635-wq.github.io/supermarket/');},900);</script>
+  <script>
+    (function () {
+      var KEY = 'daftar_el_boda3a_pro_v1';
+      var NEW = 'https://supermarket-eg.pages.dev/';
+      var raw = null;
+      try { raw = localStorage.getItem(KEY); } catch (e) {}
+      var target = NEW;
+      if (raw) {
+        try {
+          var b = btoa(unescape(encodeURIComponent(raw)));
+          target = NEW + '#d=' + encodeURIComponent(b);
+          var m = document.getElementById('msg');
+          if (m) m.textContent = 'تطبيق «سوبر ماركت» بقى على لينك جديد. بننقل دفترك معاك على اللينك الجديد دلوقتي.';
+        } catch (e) {}
+      }
+      var a = document.getElementById('go');
+      if (a) a.href = target;
+      setTimeout(function () { location.replace(target); }, 1200);
+    })();
+  </script>
 </body>
 </html>
